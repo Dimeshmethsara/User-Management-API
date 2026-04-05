@@ -1,0 +1,109 @@
+@UserManagementAPI_HostAddress = http://localhost:5211
+@Token = techhive-internal-token
+@InvalidToken = invalid-token
+
+### Get all users
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+### Create a user
+POST {{UserManagementAPI_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+	"fullName": "Ava Patel",
+	"email": "ava.patel@techhive.local",
+	"department": "HR"
+}
+
+###
+
+### Get user by id
+GET {{UserManagementAPI_HostAddress}}/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+### Update user by id
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+	"fullName": "Ava Patel",
+	"email": "ava.patel@techhive.local",
+	"department": "IT"
+}
+
+###
+
+### Delete user by id
+DELETE {{UserManagementAPI_HostAddress}}/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+### Verify delete / not found
+GET {{UserManagementAPI_HostAddress}}/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+### Invalid create - missing name and bad email
+POST {{UserManagementAPI_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+	"fullName": "",
+	"email": "not-an-email",
+	"department": "HR"
+}
+
+###
+
+### Invalid update - bad id
+PUT {{UserManagementAPI_HostAddress}}/users/0
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+	"fullName": "John Doe",
+	"email": "john.doe@techhive.local",
+	"department": "IT"
+}
+
+###
+
+### Get non-existent user
+GET {{UserManagementAPI_HostAddress}}/users/999
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+###
+
+### Unauthorized request - missing token
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
+
+###
+
+### Unauthorized request - invalid token
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{InvalidToken}}
+
+###
+
+### Trigger unhandled exception to verify standardized error response
+GET {{UserManagementAPI_HostAddress}}/simulate-error
+Accept: application/json
+Authorization: Bearer {{Token}}
+
